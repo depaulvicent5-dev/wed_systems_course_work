@@ -1,0 +1,2664 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal blog – thoughts, experiences, and reflections from our authors." />
+  <title>Personal Blog</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+    :root {
+      --bg: #000000;
+      --surface-tonal: #111214;
+      --card: #161617;
+      --card-hover: #1d1d1f;
+      --chip-bg: #1e2024;
+      --text: #f5f5f7;
+      --muted: #86868b;
+      --primary: #f5f5f7;
+      --primary-hover: #ffffff;
+      --primary-glow: rgba(255, 255, 255, 0.08);
+      --accent: #2997ff;
+      --accent-end: #64d2ff;
+      --accent-soft: rgba(41, 151, 255, 0.14);
+      --border: #333336;
+      --border-hover: #515156;
+      --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--border);
+      --shadow-hover: 0 20px 40px -10px var(--accent-soft), 0 0 0 1px var(--accent);
+      --radius: 20px;
+      --ease-out: cubic-bezier(0.2, 0, 0, 1);
+      --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    [data-theme="light"] {
+      --bg: #f5f5f7;
+      --surface-tonal: #eef1f5;
+      --card: #ffffff;
+      --card-hover: #fbfbfd;
+      --chip-bg: #e8ecf2;
+      --text: #1d1d1f;
+      --muted: #5f6368;
+      --primary: #0066cc;
+      --primary-hover: #004499;
+      --primary-glow: rgba(0, 102, 204, 0.08);
+      --accent: #0066cc;
+      --accent-end: #03a0b8;
+      --accent-soft: rgba(0, 102, 204, 0.12);
+      --border: #d2d2d7;
+      --border-hover: #86868b;
+      --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 0 0 1px var(--border);
+      --shadow-hover: 0 20px 40px -10px var(--accent-soft), 0 0 0 1px var(--accent);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.4s var(--ease-out), color 0.4s var(--ease-out);
+      background-image:
+        radial-gradient(circle at 12% 18%, var(--primary-glow) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, var(--accent-soft) 0%, transparent 42%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    button:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    /* Top scroll progress bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-end));
+      z-index: 200;
+      transition: width 0.12s linear, background 0.35s var(--ease-out);
+      pointer-events: none;
+    }
+
+    /* Header */
+    header {
+      background: rgba(22, 22, 23, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.95rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: all 0.3s var(--ease-out);
+    }
+
+    [data-theme="light"] header {
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+      min-width: 0;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.25s var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .menu-toggle-btn span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: all 0.3s var(--ease-out);
+    }
+
+    .menu-toggle-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px var(--accent-soft);
+    }
+
+    .menu-toggle-btn:hover span {
+      background: #ffffff;
+    }
+
+    .menu-toggle-btn[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle-btn[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle-btn[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      left: 0;
+      top: 52px;
+      width: 285px;
+      max-width: calc(100vw - 2rem);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+      padding: 0.5rem;
+      z-index: 250;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px) scale(0.98);
+      transition: all 0.22s var(--ease-out);
+    }
+
+    .dropdown-menu.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0) scale(1);
+    }
+
+    .dropdown-header {
+      padding: 0.6rem 0.75rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.35rem;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out);
+      background: transparent;
+      width: 100%;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item.active {
+      background: var(--card-hover);
+      color: var(--accent);
+    }
+
+    .dropdown-avatar-sm {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary-glow);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: var(--text);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .dropdown-avatar-sm img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .dropdown-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--primary-glow);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dropdown-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      padding: 0;
+    }
+
+    .logo::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+      transition: background 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+    }
+
+    .theme-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .theme-btn:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px var(--accent-soft);
+    }
+
+    .theme-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Floating Profile Card */
+    .floating-profile-card {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: var(--shadow);
+      z-index: 150;
+      opacity: 0;
+      transform: translateY(-16px);
+      pointer-events: none;
+      transition: all 0.3s var(--ease-out);
+    }
+
+    .floating-profile-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .floating-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      background: var(--primary-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: var(--text);
+      flex-shrink: 0;
+      transition: border-color 0.3s var(--ease-out);
+    }
+
+    .floating-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .floating-info h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .floating-info p {
+      font-size: 0.68rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+      animation: viewFadeIn 0.35s var(--ease-out);
+    }
+
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s var(--ease-out), transform 0.45s var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Home Hero */
+    .home-hero {
+      padding: 3.5rem 1.5rem 1.75rem;
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+      text-align: center;
+    }
+
+    .home-hero .hero-badge {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .home-hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .home-hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto 0.5rem;
+      line-height: 1.65;
+    }
+
+    .home-intro {
+      max-width: 660px;
+      margin: 0 auto 1.5rem;
+      padding: 0 1.5rem;
+      text-align: center;
+    }
+
+    .home-intro p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    /* Filter Chips Bar */
+    .filter-bar {
+      max-width: 1100px;
+      margin: 0 auto 2rem;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+    }
+
+    .filter-chip {
+      background: var(--chip-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .filter-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--accent-soft);
+    }
+
+    /* Author cards on home */
+    .authors-grid {
+      max-width: 1100px;
+      margin: 0 auto 4.5rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+      width: 100%;
+    }
+
+    .author-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      box-shadow: var(--shadow);
+      transition: all 0.3s var(--ease-out);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .author-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--card-accent, var(--accent));
+      opacity: 0;
+      transition: opacity 0.3s var(--ease-out);
+    }
+
+    .author-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px -10px var(--card-soft, var(--accent-soft)), 0 0 0 1px var(--card-accent, var(--accent));
+      background: var(--card-hover);
+      border-color: var(--border-hover);
+    }
+
+    .author-card:hover::after {
+      opacity: 1;
+    }
+
+    .author-card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .author-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--primary-glow);
+      flex-shrink: 0;
+      transition: border-color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+
+    .author-card:hover .author-avatar {
+      border-color: var(--card-accent, var(--accent));
+      transform: scale(1.04);
+    }
+
+    .author-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .author-meta h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.15rem;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .author-card:hover .author-meta h3 {
+      color: var(--card-accent, var(--accent));
+    }
+
+    .author-meta span {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .author-card p {
+      color: var(--muted);
+      flex-grow: 1;
+      margin-bottom: 1.35rem;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .author-card button {
+      align-self: flex-start;
+      background: transparent;
+      color: var(--card-accent, var(--accent));
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: inherit;
+    }
+
+    .author-card button::after {
+      content: '→';
+      transition: transform 0.2s var(--ease-out);
+    }
+
+    .author-card button:hover {
+      background: var(--card-accent, var(--accent));
+      color: white;
+      border-color: var(--card-accent, var(--accent));
+      box-shadow: 0 4px 12px var(--card-soft, var(--accent-soft));
+      transform: translateX(3px);
+    }
+
+    .author-card button:hover::after {
+      transform: translateX(2px);
+    }
+
+    /* Author / Blog view */
+    .hero {
+      padding: 3.5rem 1.5rem 2.25rem;
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-content-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-text-side {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .hero-image-side {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-photo-card {
+      width: 200px;
+      height: 240px;
+      border-radius: 105px / 125px;
+      overflow: hidden;
+      border: 3px solid var(--border);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      background: var(--card);
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-spring), border-color 0.25s var(--ease-out);
+    }
+
+    .profile-photo-card:hover {
+      transform: scale(1.03);
+      border-color: var(--accent);
+    }
+
+    .profile-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.9rem;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: color 0.3s var(--ease-out), background 0.3s var(--ease-out);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 500px;
+      line-height: 1.65;
+    }
+
+    /* Interactive Journey Stepper Strip */
+    .journey-stepper {
+      max-width: 1100px;
+      margin: 0 auto 1.5rem;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .stepper-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stepper-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .step-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .step-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .step-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .sections {
+      max-width: 1100px;
+      margin: 0 auto 4.5rem;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+      width: 100%;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      box-shadow: var(--shadow);
+      transition: all 0.3s var(--ease-out);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.3s var(--ease-out);
+    }
+
+    .card:hover,
+    .card.focused-step {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      background: var(--card-hover);
+      border-color: var(--border-hover);
+    }
+
+    .card:hover::after,
+    .card.focused-step::after {
+      opacity: 1;
+    }
+
+    .card-icon-wrapper {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--primary-glow);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.35rem;
+      transition: all 0.3s var(--ease-out);
+    }
+
+    .card:hover .card-icon-wrapper {
+      background: var(--card);
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+
+    .card-icon {
+      width: 21px;
+      height: 21px;
+      stroke: var(--accent);
+      stroke-width: 2;
+      fill: none;
+      transition: stroke 0.3s var(--ease-out);
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .card:hover h2 {
+      color: var(--accent);
+    }
+
+    .card p {
+      color: var(--muted);
+      flex-grow: 1;
+      margin-bottom: 1.5rem;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .card button {
+      align-self: flex-start;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: inherit;
+    }
+
+    .card button::after {
+      content: '→';
+      transition: transform 0.2s var(--ease-out);
+    }
+
+    .card button:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px var(--accent-soft);
+      transform: translateX(3px);
+    }
+
+    .card button:hover::after {
+      transform: translateX(2px);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 300;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s var(--ease-out);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 580px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 2.25rem;
+      position: relative;
+      transform: scale(0.96) translateY(8px);
+      transition: all 0.28s var(--ease-spring);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-overlay.active .modal {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Image Modal Specifics */
+    .image-modal-content {
+      max-width: 450px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .image-modal-content img {
+      width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+      border: 2px solid var(--border);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s var(--ease-out);
+      line-height: 1;
+      z-index: 10;
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      transform: rotate(90deg);
+    }
+
+    .modal h2 {
+      color: var(--text);
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 0.45rem;
+      padding-right: 2.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .modal .meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      padding: 0.22rem 0.7rem;
+      background: var(--primary-glow);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .modalBodyContent p {
+      margin-bottom: 1.15rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+
+    .modalBodyContent p:last-child {
+      margin-bottom: 0;
+    }
+
+    .modalBodyContent p strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .swatch-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+      padding: 0.4rem 0.9rem;
+      background: var(--primary-glow);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #800020;
+      border: 1.5px solid var(--text);
+      flex-shrink: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.25rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: rgba(22, 22, 23, 0.5);
+      margin-top: auto;
+    }
+
+    [data-theme="light"] footer {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--muted);
+    }
+
+    /* Intro + contact tags */
+    .hero .intro {
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-top: 0.65rem;
+    }
+
+    .contact-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.1rem;
+    }
+
+    .tag {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s var(--ease-out);
+    }
+
+    .tag:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px var(--accent-soft);
+    }
+
+    /* Extra sections */
+    .extras {
+      max-width: 1100px;
+      margin: 0 auto 4.5rem;
+      padding: 0 1.5rem;
+      width: 100%;
+    }
+
+    .extra-block {
+      margin-bottom: 3rem;
+    }
+
+    .extra-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.1rem;
+      color: var(--text);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-pill {
+      padding: 0.45rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.25s var(--ease-out);
+    }
+
+    .skill-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    button.skill-pill {
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .skill-hint {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: all 0.3s var(--ease-out);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .project-card h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .project-tech {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    .likes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .like-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem 1.35rem;
+      transition: all 0.25s var(--ease-out);
+    }
+
+    .like-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .like-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .like-value {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .now-list {
+      list-style: none;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .now-list li {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 1.1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+    }
+
+    .now-list li:hover {
+      border-color: var(--border-hover);
+      transform: translateX(3px);
+    }
+
+    .now-list li::before {
+      content: '\25CF';
+      color: var(--accent);
+      margin-right: 0.7rem;
+      font-size: 0.7rem;
+    }
+
+    .timeline {
+      border-left: 2px solid var(--border);
+      margin-left: 0.5rem;
+      padding-left: 1.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.95rem;
+      top: 0.45rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .timeline-when {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .timeline-text {
+      color: var(--muted);
+      font-size: 0.97rem;
+      margin-top: 0.15rem;
+    }
+
+    .quote-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .quote-by {
+      display: block;
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      font-style: normal;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .connect-block {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.25rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .connect-block p {
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .connect-block .contact-tags {
+      justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+      .contact-tags { justify-content: center; }
+
+      header {
+        padding: 0.85rem 1rem;
+      }
+
+      .logo {
+        font-size: 1rem;
+      }
+
+      .home-hero,
+      .hero {
+        padding: 2.5rem 1.25rem 2rem;
+      }
+
+      .hero-content-grid {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 1.75rem;
+      }
+
+      .hero p {
+        margin: 0 auto;
+      }
+
+      .hero-badge {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .profile-photo-card {
+        width: 170px;
+        height: 205px;
+        border-radius: 90px / 108px;
+      }
+
+      .sections,
+      .authors-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-bottom: 3rem;
+        padding: 0 1.25rem;
+      }
+
+      .card,
+      .author-card {
+        padding: 1.5rem;
+      }
+
+      .floating-profile-card {
+        right: 12px;
+        top: 14px;
+        padding: 0.35rem 0.7rem;
+      }
+
+      .floating-info h4 {
+        font-size: 0.75rem;
+      }
+
+      .floating-info p {
+        display: none;
+      }
+
+      .modal {
+        padding: 1.75rem 1.35rem;
+      }
+
+      .modal h2 {
+        font-size: 1.4rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-inner {
+        gap: 0.5rem;
+      }
+
+      .logo {
+        max-width: 140px;
+      }
+
+      .menu-toggle-btn,
+      .theme-btn {
+        width: 40px;
+        height: 40px;
+      }
+
+      .dropdown-menu {
+        width: 260px;
+      }
+
+      .home-hero h1,
+      .hero h1 {
+        font-size: 1.75rem;
+      }
+
+      .home-hero p,
+      .hero p {
+        font-size: 0.98rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Floating Profile Card (only on author view) -->
+  <div class="floating-profile-card" id="floatingCard" aria-hidden="true">
+    <div class="floating-avatar" id="floatingAvatar">
+      <img id="floatingImg" src="" alt="" style="display:none;" />
+      <span id="floatingInitials">IN</span>
+    </div>
+    <div class="floating-info">
+      <h4 id="floatingName">Oketcho Vicent De-paul</h4>
+      <p>Personal Blog Author</p>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="menu-toggle-btn" id="menuToggleBtn" aria-label="Open menu" aria-expanded="false" aria-haspopup="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <button class="logo" id="logoTitle" type="button">Group 17 Personal Blog</button>
+
+        <div class="dropdown-menu" id="dropdownMenu" role="menu">
+          <div class="dropdown-header">Navigation</div>
+          <div id="dropdownPeopleList"></div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
+          <svg id="iconSun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg id="iconMoon" viewBox="0 0 24 24" aria-hidden="true" style="display:none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== HOME VIEW ========== -->
+  <div id="homeView" class="view active">
+    <section class="home-hero">
+      <div class="hero-badge">Our Members</div>
+      <h1>GROUP SEVENTEEN</h1>
+      <p>A shared space for thoughts, experiences, and reflections from people building, designing, and shaping technology.</p>
+    </section>
+
+    <div class="home-intro">
+      <p>Each author shares three focused items from their journey — beginnings, growth, and reflections — alongside hobbies, likes, and off-duty activities.</p>
+    </div>
+
+    <div class="filter-bar" id="filterBar" role="group" aria-label="Filter authors by track">
+      <button class="filter-chip active" type="button" data-filter="all">All Authors</button>
+      <button class="filter-chip" type="button" data-filter="engineering">Engineering & Systems</button>
+      <button class="filter-chip" type="button" data-filter="design-product">Design & Product</button>
+      <button class="filter-chip" type="button" data-filter="data">Data & Research</button>
+    </div>
+
+    <div class="authors-grid" id="authorsGrid"></div>
+  </div>
+
+  <!-- ========== AUTHOR / BLOG VIEW ========== -->
+  <div id="authorView" class="view">
+    <section class="hero">
+      <div class="hero-content-grid">
+        <div class="hero-text-side">
+          <div class="hero-badge" id="heroBadge">Personal Journey</div>
+          <h1 id="heroTitle">Group 17 Personal Blog</h1>
+          <p id="heroSubtitle">Thoughts, experiences, and reflections from three key items of my journey.</p>
+          <p class="intro" id="heroIntro" style="display:none;"></p>
+          <div class="contact-tags" id="contactTags"></div>
+        </div>
+        <div class="hero-image-side">
+          <div class="profile-photo-card" id="profilePhotoCard" role="button" tabindex="0" aria-label="Click to expand profile picture">
+            <img id="heroProfileImg" src="" alt="Author Photo" width="200" height="240" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="journey-stepper" id="journeyStepper">
+      <span class="stepper-label">Quick Chapter Jump</span>
+      <div class="stepper-tabs">
+        <button class="step-btn active" type="button" data-step="1">01 · Beginnings</button>
+        <button class="step-btn" type="button" data-step="2">02 · Growth</button>
+        <button class="step-btn" type="button" data-step="3">03 · Reflections</button>
+      </div>
+    </div>
+
+    <main class="sections" id="sessionsContainer">
+      <article class="card" data-session="1" tabindex="0" role="button" aria-label="View item 1">
+        <div class="card-icon-wrapper">
+          <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3m15.364-6.364L6.364 17.636m12.728 0L6.364 6.364"/></svg>
+        </div>
+        <h2></h2>
+        <p></p>
+        <button type="button">View Item</button>
+      </article>
+
+      <article class="card" data-session="2" tabindex="0" role="button" aria-label="View item 2">
+        <div class="card-icon-wrapper">
+          <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M22 7l-8.5 8.5-5-5L2 17M22 7h-7m7 0v7"/></svg>
+        </div>
+        <h2></h2>
+        <p></p>
+        <button type="button">View Item</button>
+      </article>
+
+      <article class="card" data-session="3" tabindex="0" role="button" aria-label="View item 3">
+        <div class="card-icon-wrapper">
+          <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <h2></h2>
+        <p></p>
+        <button type="button">View Item</button>
+      </article>
+    </main>
+
+    <div class="extras" id="extras" style="display:none;"></div>
+  </div>
+
+  <!-- Content Modal -->
+  <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+      <h2 id="modalTitle"></h2>
+      <div class="meta" id="modalMeta"></div>
+      <div class="modalBodyContent" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Image Modal -->
+  <div class="modal-overlay" id="imageModal" role="dialog" aria-modal="true" aria-label="Expanded profile photo">
+    <div class="modal image-modal-content">
+      <button class="modal-close" id="imageModalClose" aria-label="Close image modal">×</button>
+      <img id="expandedProfileImg" src="" alt="Expanded Author Photo" />
+    </div>
+  </div>
+
+  <footer id="footerText">
+    © 2026 Personal Blog Project
+  </footer>
+
+  <script>
+    // ---- Theme Toggle ----
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const iconSun = document.getElementById('iconSun');
+    const iconMoon = document.getElementById('iconMoon');
+
+    function updateThemeIcons(theme) {
+      if (theme === 'dark') {
+        iconSun.style.display = 'block';
+        iconMoon.style.display = 'none';
+        themeToggle.setAttribute('aria-label', 'Switch to light theme');
+      } else {
+        iconSun.style.display = 'none';
+        iconMoon.style.display = 'block';
+        themeToggle.setAttribute('aria-label', 'Switch to dark theme');
+      }
+    }
+
+    function applyAuthorThemePalette(person) {
+      const mode = html.getAttribute('data-theme') || 'dark';
+      if (!person || !person.theme) {
+        html.style.removeProperty('--accent');
+        html.style.removeProperty('--accent-end');
+        html.style.removeProperty('--accent-soft');
+        return;
+      }
+      const pal = person.theme[mode] || person.theme.dark;
+      html.style.setProperty('--accent', pal.accent);
+      html.style.setProperty('--accent-end', pal.accentEnd);
+      html.style.setProperty('--accent-soft', pal.soft);
+    }
+
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    html.setAttribute('data-theme', savedTheme);
+    updateThemeIcons(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      updateThemeIcons(next);
+      if (currentView === 'author' && currentPersonId) {
+        const person = peopleData.find(p => p.id === currentPersonId);
+        applyAuthorThemePalette(person);
+      }
+    });
+
+    // ---- Scroll Progress ----
+    const scrollProgress = document.getElementById('scrollProgress');
+    function updateScrollProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      scrollProgress.style.width = `${pct}%`;
+    }
+
+    // ---- Scroll Reveal Observer ----
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    function observeReveals() {
+      document.querySelectorAll('.reveal').forEach(el => {
+        revealObserver.observe(el);
+      });
+    }
+
+    // ---- People Data ----
+    const peopleData = [
+      {
+        id: "de-paul",
+        track: "engineering",
+        theme: {
+          dark: { accent: "#2997ff", accentEnd: "#64d2ff", soft: "rgba(41, 151, 255, 0.16)" },
+          light: { accent: "#0066cc", accentEnd: "#03a0b8", soft: "rgba(0, 102, 204, 0.14)" }
+        },
+        name: "Oketcho Vicent De-paul",
+        role: "Lead Author & Developer",
+        initials: "OV",
+        image: "D:\\course work tecno\\web\\images\\oketcho.jpeg",
+        blurb: "Developer sharing early lessons, real projects, and the principles that guide continuous growth.",
+        intro: "Lead developer turning curiosity into real projects, one commit at a time.",
+        contacts: [
+          { label: "Email me", url: "mailto:oketcho@gmail.com" },
+          { label: "GitHub", url: "https://github.com/oketcho" },
+          { label: "LinkedIn", url: "https://linkedin.com/in/oketcho" },
+          { label: "WhatsApp", url: "https://wa.me/256764845111" }
+        ],
+        extras: {
+          hobbies: [
+            { name: "Mobile Color Grading", meta: "Hobby · Log profiles & custom LUTs", body: "<p>Shooting flat Log footage on mobile and dialing in exposure, contrast, and color balance in post-production.</p><p>It trains visual discipline and sharpens attention to detail that carries right back into UI work.</p>" },
+            { name: "Evening Football", meta: "Hobby · Pitch matches & Premier League", body: "<p>Getting out for casual kickabouts or watching weekend matches to reset after long coding sessions.</p>" },
+            { name: "Open-Source Tinkering", meta: "Hobby · Linux & lightweight tools", body: "<p>Testing clean Linux setups, virtual machines, and fast local tools that keep workflows sharp and reliable.</p>" }
+          ],
+          likes: [
+            { label: "Music & Sound", value: "Jazz, film scores, and classic tracks on headphones" },
+            { label: "Food & Hangouts", value: "Chapati, fries, pizza picnics, and cinema outings" },
+            { label: "Work Style", value: "Clean architecture, dark mode, and shipping real builds" }
+          ],
+          funActivities: [
+            "Weekend cinema runs and catching up with friends",
+            "Experimenting with new camera angles and LUT presets",
+            "Brainstorming startup ideas over coffee or snacks"
+          ],
+          highlights: [
+            { name: "Full-Stack & Team Builds", text: "Moved from isolated tutorials to shipping collaborative web and database applications.", tech: "Web · Databases" },
+            { name: "Visual & Technical Range", text: "Pairs software engineering habits with mobile cinematography and interface polish.", tech: "Video · UI" }
+          ],
+          quote: { text: "Small daily practice compounds faster than occasional intense bursts.", by: "Oketcho Vicent De-paul" }
+        },
+        sessions: {
+          1: {
+            title: "1: First Commit",
+            summary: "How curiosity and late-night experiments with HTML pulled me into tech.",
+            meta: "Early years · First steps into tech",
+            body: `<p>I first became interested in computers when I was a teenager. What started as curiosity quickly turned into late-night experiments with HTML and simple scripts.</p><p>The biggest lesson from this item was the power of consistency. Small daily practice compounds faster than occasional intense bursts.</p><p>I also learned the importance of community online forums and local meetups gave me the encouragement I needed when things felt overwhelming.</p>`
+          },
+          2: {
+            title: "2: Merge & Ship",
+            summary: "Building real projects, working in teams, and learning to debug under pressure.",
+            meta: "Projects · Challenges · Breakthroughs",
+            body: `<p>This item covers the period when I started building real projects and working with teams. I moved from tutorials into solving actual problems.</p><p>Key milestones included launching my first full-stack application, contributing to open-source, and learning how to debug under pressure.</p><p>The most valuable skill I gained was learning how to learn faster breaking problems down, asking better questions, and embracing feedback.</p>`
+          },
+          3: {
+            title: "3: Code Review",
+            summary: "Ship often, stay curious, and help others: the principles I now work by.",
+            meta: "Lessons learned · Guiding principles",
+            body: `<p>Looking back, three principles stand out:</p><p><strong>1. Ship often.</strong> Perfect is the enemy of done. Real learning happens after something is in the hands of users.</p><p><strong>2. Stay curious.</strong> Technology changes quickly. The best developers keep exploring new ideas even when they're already competent.</p><p><strong>3. Help others.</strong> Teaching and mentoring have taught me more than any course. Sharing knowledge multiplies growth for everyone.</p><p>This personal blog is part of that journey — a place to document progress and share what I'm still learning.</p>`
+          }
+        }
+      },
+      {
+        id: "shanitah",
+        track: "design-product",
+        theme: {
+          dark: { accent: "#d94668", accentEnd: "#f472b6", soft: "rgba(217, 70, 104, 0.18)" },
+          light: { accent: "#800020", accentEnd: "#be123c", soft: "rgba(128, 0, 32, 0.14)" }
+        },
+        name: "Nalumansi Shanitah",
+        role: "UI/UX Design Contributor",
+        initials: "NS",
+        image: "D:\\course work tecno\\web\\images\\shanita.jpeg",
+        blurb: "Style lover, movie buff, and burgundy enthusiast sharing perspectives on aesthetic living, fashion, and film.",
+        intro: "Style Lover · Movie Buff · Burgundy Enthusiast",
+        contacts: [
+          { label: "Email me", url: "mailto:shanitahmuguluma70@gmail.com" },
+          { label: "Phone: +256 744793225", url: "tel:+256744793225" },
+          { label: "GitHub", url: "https://github.com/shanitah" },
+          { label: "LinkedIn", url: "https://linkedin.com/in/shanitah" },
+          { label: "WhatsApp", url: "https://wa.me/256744793225" }
+        ],
+        extras: {
+          hobbies: [
+            { name: "Outfit Styling & Jewelry Pairing", meta: "Hobby · Burgundy, rust, coral & gold accents", body: "<p>Putting together bold combinations—like pairing a rust-orange skirt with a sleek black top, high-waisted denim with coral, or finishing with gold hoops and necklaces.</p><div class=\"swatch-badge\"><span class=\"swatch-dot\"></span> Signature Tone: Rich Burgundy</div>" },
+            { name: "Thriller & Heist Movie Nights", meta: "Hobby · Plot twists & suspense", body: "<p>Watching psychological thrillers, clever heists, and edge-of-your-seat stories with unpredictable endings.</p>" },
+            { name: "Short Video Edits & Playlists", meta: "Hobby · Mood curation & visual storytelling", body: "<p>Editing short-form clips and building playlists that match specific moods, routines, and seasons.</p>" }
+          ],
+          likes: [
+            { label: "Signature Color", value: "Rich burgundy — warm, bold, and timeless" },
+            { label: "Movie Tropes", value: "Clever heists, plot twists, and final-five-minute surprises" },
+            { label: "Everyday Joy", value: "Good food, shared laughs, and romanticizing small routines" }
+          ],
+          funActivities: [
+            "Late-night thriller marathons with a cozy setup",
+            "Curating outfit moodboards and accessory pairings",
+            "Sharing meals and laughs with close friends"
+          ],
+          highlights: [
+            { name: "Visual Mood & Aesthetics", text: "Translates color harmony, typography, and pacing into welcoming user interfaces.", tech: "UI · Visual Rhythm" },
+            { name: "User-First Empathy", text: "Designs flows that feel intuitive and clear without overwhelming the person on screen.", tech: "UX · Accessibility" }
+          ],
+          quote: { text: "Romanticize your routine and never dim your sparkle for anyone.", by: "Nalumansi Shanitah" }
+        },
+        sessions: {
+          1: {
+            title: "1: Forever Obsessed with Burgundy",
+            summary: "Rich, bold, warm, and timeless — how burgundy defines my aesthetic and everyday style.",
+            meta: "Favorite Color · Rich Burgundy",
+            body: `<p>If I had to pick one color to define my whole aesthetic, it is effortlessly <strong>burgundy</strong>. Rich, bold, warm, and timeless—it brings instant elegance to everything from outfits and accessories to creative spaces.</p><div class="swatch-badge"><span class="swatch-dot"></span> Favorite Color: Rich Burgundy</div>`
+          },
+          2: {
+            title: "2: Fits, Gold Hoops & Main Character Energy",
+            summary: "Expressing mood through bold outfits, rust-orange and coral accents, and gold details.",
+            meta: "Style · Fashion · Everyday Expression",
+            body: `<p>Life is way too short for boring outfits. Whether pairing a bold rust-orange skirt with a sleek black top, styling high-waisted denim with a pop of coral, or finishing a look with a gold necklace, fashion is how I express my mood before saying a word.</p>`
+          },
+          3: {
+            title: "3: Plot Twists, Thrillers & Aesthetic Living",
+            summary: "Psychological thrillers, unpredictable twists, short edits, mood playlists, and good food.",
+            meta: "Film · Thrillers · Aesthetic Living",
+            body: `<p>If a movie has an unpredictable plot twist, a clever heist, or edge-of-your-seat suspense, count me in. Nothing beats winding down after a busy day with a cozy setup and a psychological thriller that keeps you guessing until the final five minutes.</p><p>Between editing fun short videos, curating mood playlists, and sharing endless laughs over good food, I believe joy lives in the little everyday details. Romanticize your routine and never dim your sparkle for anyone.</p>`
+          }
+        }
+      },
+      {
+        id: "sasha",
+        track: "engineering",
+        theme: {
+          dark: { accent: "#10b981", accentEnd: "#34d399", soft: "rgba(16, 185, 129, 0.16)" },
+          light: { accent: "#059669", accentEnd: "#0d9488", soft: "rgba(5, 150, 105, 0.14)" }
+        },
+        name: "Uwineza Sasha",
+        role: "Backend & Cloud Engineer",
+        initials: "US",
+        image: "D:\\course work tecno\\web\\images\\sasha.jpeg",
+        blurb: "Engineer exploring systems, scale, and reliability — from databases to zero-trust pipelines.",
+        intro: "Backend and cloud engineer building systems that stay fast, secure, and online.",
+        contacts: [
+          { label: "Email me", url: "mailto:sasha@gmail.com" },
+          { label: "GitHub", url: "https://github.com/sasha" },
+          { label: "LinkedIn", url: "https://linkedin.com/in/sasha" },
+          { label: "WhatsApp", url: "https://wa.me/256770131746" }
+        ],
+        extras: {
+          hobbies: [
+            { name: "Home Lab & Server Tuning", meta: "Hobby · Linux shells, containers & logs", body: "<p>Spinning up test environments, profiling queries, and automating routine checks so systems behave predictably under load.</p>" },
+            { name: "Strategy & Logic Puzzles", meta: "Hobby · System bottlenecks & board/strategy games", body: "<p>Working through tricky constraints, resource trade-offs, and step-by-step logic problems.</p>" },
+            { name: "Long Walks & Podcasts", meta: "Hobby · Unplugging from screens", body: "<p>Stepping away from monitors for steady walks and technical or documentary audio.</p>" }
+          ],
+          likes: [
+            { label: "System Traits", value: "Predictable latency, clear logs, and zero-downtime deploys" },
+            { label: "Favorite Setup", value: "Terminal shortcuts, clean scripts, and automated checks" },
+            { label: "Downtime Vibe", value: "Quiet evenings, sharp coffee, and focused reading" }
+          ],
+          funActivities: [
+            "Stress-testing side services and automating personal scripts",
+            "Exploring new cafes and quiet spots to read",
+            "Debating architecture trade-offs with fellow engineers"
+          ],
+          highlights: [
+            { name: "Reliability First", text: "Focuses on caching, clean data boundaries, and resilient deployment workflows.", tech: "Backend · Cloud" },
+            { name: "Security Mindset", text: "Treats access control and automated verification as core parts of delivery.", tech: "Security · CI/CD" }
+          ],
+          quote: { text: "Security is not a feature; it is a habit backed by automation.", by: "Uwineza Sasha" }
+        },
+        sessions: {
+          1: {
+            title: "1: Root Access",
+            summary: "Linux, databases, and how data moves across distributed networks.",
+            meta: "Databases · Linux · Networking",
+            body: `<p>Fascinated by how data moves seamlessly across distributed networks, I dove deep into Linux systems administration and database optimization.</p>`
+          },
+          2: {
+            title: "2: Scale Out",
+            summary: "Keeping systems alive under heavy traffic with caching and load balancing.",
+            meta: "High Availability · Cloud Infrastructure",
+            body: `<p>Handling high-traffic loads tested our system resilience. Implementing robust caching layers and load balancing saved our services during peak usage.</p>`
+          },
+          3: {
+            title: "3: Zero Trust",
+            summary: "Security as a culture, backed by automated and audited pipelines.",
+            meta: "Zero Trust · Automated Pipelines",
+            body: `<p>Security is not a feature; it's a culture. Building automated CI/CD pipelines with rigorous security audits ensures high uptime and peace of mind.</p>`
+          }
+        }
+      },
+      {
+        id: "geoffrey",
+        track: "engineering",
+        theme: {
+          dark: { accent: "#f59e0b", accentEnd: "#fbbf24", soft: "rgba(245, 158, 11, 0.16)" },
+          light: { accent: "#d97706", accentEnd: "#ea580c", soft: "rgba(217, 119, 6, 0.14)" }
+        },
+        name: "Dratia Geoffrey",
+        role: "Mobile App Developer",
+        initials: "DG",
+        image: "D:\\course work tecno\\web\\images\\geofrey.jpeg",
+        blurb: "Mobile developer focused on smooth experiences, clean architecture, and long-term app success.",
+        intro: "Mobile app developer building clean, smooth apps in Kampala.",
+        contacts: [
+          { label: "Email me", url: "https://mail.google.com/mail/?view=cm&fs=1&to=dratiageofrey@gmail.com&su=Hello%20Dratia" },
+          { label: "GitHub", url: "https://github.com/dratiageofrey-ship-it" },
+          { label: "LinkedIn", url: "https://www.linkedin.com/in/dratia-geofrey-37bb51266" },
+          { label: "WhatsApp", url: "https://wa.me/256706881850" }
+        ],
+        extras: {
+          skills: [
+            { name: "C", meta: "Programming · Used in the Boda Boda Management System", body: "<p>C is where I learned how programs really work: data types, operators, type conversion, and how memory is handled.</p><p><strong>Used in:</strong> the Boda Boda Management System and my Fundamentals of Programming assignments.</p><p>It taught me to plan the logic first and write careful, step-by-step code.</p>" },
+            { name: "HTML", meta: "Web · Page structure", body: "<p>HTML gives every page its structure: headings, sections, cards, buttons, and links.</p><p><strong>Used in:</strong> this personal blog, including the author pages and popups.</p>" },
+            { name: "CSS", meta: "Web · Styling and layout", body: "<p>CSS controls how the page looks: colors, spacing, animations, and a layout that adapts to phones and laptops.</p><p><strong>Used in:</strong> this blog's dark and light themes, hover effects, and responsive cards.</p>" },
+            { name: "JavaScript", meta: "Web · Interactivity", body: "<p>JavaScript makes the page respond to people: switching authors, opening popups, toggling themes, and building sections from data.</p><p><strong>Used in:</strong> this blog, where every author page is built from one data list.</p>" },
+            { name: "SQL", meta: "Databases · Queries", body: "<p>SQL is how I ask databases questions: selecting, filtering, joining, and updating data.</p><p><strong>Used in:</strong> my database coursework and SQL exercises.</p>" },
+            { name: "Oracle Database", meta: "Databases · Administration", body: "<p>Oracle Database taught me the administrator side of data: users, storage, security, and keeping a database healthy.</p><p><strong>Used in:</strong> my database administration coursework and DBA responsibilities write-up.</p>" },
+            { name: "Networking", meta: "Systems · How devices communicate", body: "<p>Networking explains how devices find each other and exchange data, which matters for any app that talks to a server.</p><p><strong>Used in:</strong> my university networking coursework.</p>" },
+            { name: "Project Management", meta: "Planning · Teamwork", body: "<p>Project management is how ideas become finished products: scope, schedules, risks, and team roles.</p><p><strong>Used in:</strong> my project management coursework, including a Student Project Management System case study.</p>" }
+          ],
+          hobbies: [
+            { name: "App Prototyping & UI Experiments", meta: "Hobby · Mobile screens & smooth transitions", body: "<p>Sketching mobile screens and testing small interactive components to make phone apps feel responsive and uncluttered.</p>" },
+            { name: "Field Observation in Kampala", meta: "Hobby · Real-world problem spotting", body: "<p>Paying attention to how local transport, waste collection, and everyday errands work on the ground—where practical app ideas start.</p>" },
+            { name: "Debugging & Refactoring", meta: "Hobby · Cleaning up messy logic", body: "<p>Untangling tricky bugs and reorganizing code so the next feature is easier to build.</p>" }
+          ],
+          likes: [
+            { label: "App Experience", value: "Fast load times, clear buttons, and zero clutter" },
+            { label: "Learning Style", value: "Building small working prototypes and fixing real errors" },
+            { label: "Team Dynamic", value: "Clear roles, honest feedback, and steady progress" }
+          ],
+          funActivities: [
+            "Testing new mobile layouts on different screen sizes",
+            "Comparing notes on coursework and project ideas with Group 17",
+            "Taking a break from code with music and casual hangouts"
+          ],
+          projects: [
+            { name: "Smart Waste Collect", text: "A mobile app idea for smarter waste collection, backed by field interviews on waste management.", tech: "Mobile · Research" },
+            { name: "Boda Boda Management System", text: "A C program for managing boda boda operations around Kampala.", tech: "C" },
+            { name: "Personal Blog", text: "This responsive group blog with a theme switcher, popups, and author pages.", tech: "HTML · CSS · JavaScript" }
+          ],
+          now: [
+            "Building the Smart Waste Collect app",
+            "Sharpening my programming and database skills",
+            "Learning how to turn ideas into polished mobile apps"
+          ],
+          timeline: [
+            { when: "University", text: "Started studying Information Systems and Computer Science at Makerere University." },
+            { when: "Programming", text: "Learned C and built the Boda Boda Management System." },
+            { when: "Web", text: "Built this personal blog with HTML, CSS, and JavaScript." },
+            { when: "Mobile", text: "Working toward building and shipping real mobile apps." }
+          ],
+          quote: { text: "Every bug is a lesson in disguise.", by: "Dratia Geoffrey" },
+          connectText: "Have an idea, a project, or just want to say hi? Reach out."
+        },
+        sessions: {
+          1: {
+            title: "1: Boot Sequence",
+            summary: "The first app I ever tried to build, the bugs that broke it, and why I kept going anyway.",
+            meta: "First app · First bugs · First wins",
+            body: `<p>Before the code made sense, curiosity did. My journey into mobile development started with one simple question: how do the apps on my phone actually work?</p><p>My first app was far from perfect. It crashed often, but every crash taught me something about layouts, devices, and patience.</p><p>That is where I learned that building apps means respecting the person holding the phone.</p>`
+          },
+          2: {
+            title: "2: Compile & Debug",
+            summary: "Late nights, failed builds, and the small wins that turned me from a beginner into a builder.",
+            meta: "Projects · Challenges · Breakthroughs",
+            body: `<p>Growth came from the hard moments: failed builds, confusing errors, and features that refused to work.</p><p>Along the way I learned to manage app state cleanly, structure my code, and break big problems into small solvable ones.</p><p>Every error taught me something, and I learned to treat bugs as teachers instead of enemies.</p>`
+          },
+          3: {
+            title: "3: Deploy & Iterate",
+            summary: "What building apps has taught me about patience, clean thinking, and showing up every day.",
+            meta: "Lessons learned · Guiding principles",
+            body: `<p>Looking back, three principles guide how I work:</p><p><strong>1. Keep it clean.</strong> Clear structure today saves hours tomorrow.</p><p><strong>2. Listen to users.</strong> Reviews and crash reports show what really matters.</p><p><strong>3. Show up daily.</strong> Small steady progress beats occasional big pushes.</p><p>If I could tell my day-one self one thing, it would be to keep building.</p>`
+          }
+        }
+      },
+      {
+        id: "jemima",
+        track: "data",
+        theme: {
+          dark: { accent: "#a855f7", accentEnd: "#c084fc", soft: "rgba(168, 85, 247, 0.16)" },
+          light: { accent: "#7e22ce", accentEnd: "#9333ea", soft: "rgba(126, 34, 206, 0.14)" }
+        },
+        name: "Kirabo Jemima Joy",
+        role: "Data Analyst & Researcher",
+        initials: "KJJ",
+        image: "D:\\course work tecno\\web\\images\\joy.jpeg",
+        blurb: "Analyst turning raw data into insight, predictive models, and ethical decision-making frameworks.",
+        intro: "Data analyst turning raw numbers into clear insights and honest predictions.",
+        contacts: [
+          { label: "Email me", url: "mailto:jemima@gmail.com" },
+          { label: "GitHub", url: "https://github.com/jemima" },
+          { label: "LinkedIn", url: "https://linkedin.com/in/jemima" },
+          { label: "WhatsApp", url: "https://wa.me/256700000000" }
+        ],
+        extras: {
+          hobbies: [
+            { name: "Data Storytelling & Visuals", meta: "Hobby · Turning tables into clear charts", body: "<p>Cleaning messy spreadsheets and finding simple visual ways to show what the numbers actually mean.</p>" },
+            { name: "Research & Fact-Checking", meta: "Hobby · Reading studies & comparing trends", body: "<p>Digging into background context so claims and forecasts stay grounded in evidence rather than guesswork.</p>" },
+            { name: "Journaling & Reflection", meta: "Hobby · Tracking ideas & lessons", body: "<p>Writing down observations from projects, books, and everyday conversations.</p>" }
+          ],
+          likes: [
+            { label: "Good Data", value: "Clean labels, clear context, and honest uncertainty ranges" },
+            { label: "Visuals", value: "Simple charts that answer a question at a glance" },
+            { label: "Mindset", value: "Curiosity balanced with ethical care" }
+          ],
+          funActivities: [
+            "Spotting patterns in everyday trends and surveys",
+            "Organizing notes and building clean personal trackers",
+            "Relaxing with good music, books, and friend meetups"
+          ],
+          highlights: [
+            { name: "Insight Over Noise", text: "Focuses on separating real signal from random fluctuations before making recommendations.", tech: "Analytics · Stats" },
+            { name: "Responsible Modeling", text: "Prioritizes user privacy and explainable outcomes in every dataset.", tech: "Ethics · ML" }
+          ],
+          quote: { text: "Numbers only help when people can understand the story behind them.", by: "Kirabo Jemima Joy" }
+        },
+        sessions: {
+          1: {
+            title: "1: Raw Data",
+            summary: "Turning raw data into trends and stories that people can act on.",
+            meta: "Statistics · Python · Insights",
+            body: `<p>Raw data is just noise until structured properly. Uncovering hidden trends and telling compelling stories with data analytics transformed my perspective.</p>`
+          },
+          2: {
+            title: "2: Train & Predict",
+            summary: "Moving from describing the past to forecasting what comes next.",
+            meta: "Machine Learning · Decision Trees",
+            body: `<p>Moving from descriptive analytics to predictive modeling allowed us to forecast user trends and optimize resource allocation effectively.</p>`
+          },
+          3: {
+            title: "3: Data with Ethics",
+            summary: "Why privacy and transparency matter as much as the model itself.",
+            meta: "Privacy · Transparency",
+            body: `<p>With great data power comes immense ethical responsibility. Protecting user privacy and maintaining absolute algorithmic transparency is paramount.</p>`
+          }
+        }
+      },
+      {
+        id: "annet",
+        track: "design-product",
+        theme: {
+          dark: { accent: "#fb7185", accentEnd: "#fda4af", soft: "rgba(251, 113, 133, 0.16)" },
+          light: { accent: "#e11d48", accentEnd: "#f43f5e", soft: "rgba(225, 29, 72, 0.14)" }
+        },
+        name: "Liong Annet Swori",
+        role: "Product Strategist",
+        initials: "LAS",
+        image: "D:\\course work tecno\\web\\images\\swori.jpeg",
+        blurb: "Strategist balancing product vision, agile delivery, and sustainable long-term growth.",
+        intro: "Product strategist connecting user needs, agile teams, and long-term vision.",
+        contacts: [
+          { label: "Email me", url: "mailto:annet@gmail.com" },
+          { label: "GitHub", url: "https://github.com/annet" },
+          { label: "LinkedIn", url: "https://linkedin.com/in/annet" },
+          { label: "WhatsApp", url: "https://wa.me/256700000000" }
+        ],
+        extras: {
+          hobbies: [
+            { name: "User Interviews & Discovery", meta: "Hobby · Understanding real user needs", body: "<p>Talking with people about what slows them down and mapping out practical ways a product can help.</p>" },
+            { name: "Roadmapping & Prioritization", meta: "Hobby · Turning ideas into sprint plans", body: "<p>Sorting big wish lists into clear near-term milestones and long-term direction.</p>" },
+            { name: "Creative Planning & Hosting", meta: "Hobby · Organizing events & team sessions", body: "<p>Bringing structure and energy to group check-ins, plans, and social gatherings.</p>" }
+          ],
+          likes: [
+            { label: "Product Clarity", value: "Clear problem statements, focused scope, and measurable wins" },
+            { label: "Team Energy", value: "Open communication where everyone knows the goal" },
+            { label: "Balance", value: "Shipping steady improvements while keeping the bigger picture in view" }
+          ],
+          funActivities: [
+            "Sketching out new product concepts and user journeys",
+            "Catching up with friends and planning group outings",
+            "Discovering new spots and ideas worth sharing with the team"
+          ],
+          highlights: [
+            { name: "Problem-First Focus", text: "Validates real user pain points before investing time in heavy builds.", tech: "Discovery · Strategy" },
+            { name: "Sprint Alignment", text: "Keeps teams moving in sync from early drafts to steady releases.", tech: "Agile · Execution" }
+          ],
+          quote: { text: "Great products start by solving a real problem for a real person.", by: "Liong Annet Swori" }
+        },
+        sessions: {
+          1: {
+            title: "1: Discovery Mode",
+            summary: "Finding real pain points and validating product ideas early.",
+            meta: "Market Fit · Discovery",
+            body: `<p>Great products solve acute pain points. Validating product-market fit early through rapid prototyping saves months of misdirected engineering effort.</p>`
+          },
+          2: {
+            title: "2: Sprint Cycle",
+            summary: "Sprint planning and clear communication that keep teams delivering.",
+            meta: "Sprints · Team Alignment",
+            body: `<p>Clear communication and focused sprint planning keep cross-functional teams energized, aligned, and consistently delivering high-value increments.</p>`
+          },
+          3: {
+            title: "3: Long-Term Roadmap",
+            summary: "Balancing quick feature wins with long-term strategy and user feedback.",
+            meta: "Growth Metrics · Vision",
+            body: `<p>Sustainable growth requires balancing short-term feature delivery with long-term strategic vision and continuous user feedback integration.</p>`
+          }
+        }
+      }
+    ];
+
+    let currentPersonId = null;
+    let currentView = 'home';
+    let currentFilter = 'all';
+
+    // ---- Elements ----
+    const homeView = document.getElementById('homeView');
+    const authorView = document.getElementById('authorView');
+    const authorsGrid = document.getElementById('authorsGrid');
+    const logoTitle = document.getElementById('logoTitle');
+    const footerText = document.getElementById('footerText');
+    const floatingCard = document.getElementById('floatingCard');
+
+    // ---- Dropdown ----
+    const menuToggleBtn = document.getElementById('menuToggleBtn');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const dropdownPeopleList = document.getElementById('dropdownPeopleList');
+
+    menuToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = dropdownMenu.classList.toggle('active');
+      menuToggleBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!dropdownMenu.contains(e.target) && e.target !== menuToggleBtn) {
+        dropdownMenu.classList.remove('active');
+        menuToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dropdownMenu.classList.contains('active')) {
+        dropdownMenu.classList.remove('active');
+        menuToggleBtn.setAttribute('aria-expanded', 'false');
+        menuToggleBtn.focus();
+      }
+    });
+
+    function renderDropdownMenu() {
+      dropdownPeopleList.innerHTML = '';
+
+      const homeItem = document.createElement('button');
+      homeItem.className = `dropdown-item ${currentView === 'home' ? 'active' : ''}`;
+      homeItem.setAttribute('role', 'menuitem');
+      homeItem.innerHTML = `
+        <div class="dropdown-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V9.5z"/></svg>
+        </div>
+        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left;">
+          <div style="font-weight: 600; line-height: 1.2;">Home</div>
+          <div style="font-size: 0.7rem; color: var(--muted);">All authors</div>
+        </div>
+      `;
+      homeItem.addEventListener('click', () => {
+        showHome();
+        dropdownMenu.classList.remove('active');
+        menuToggleBtn.setAttribute('aria-expanded', 'false');
+      });
+      dropdownPeopleList.appendChild(homeItem);
+
+      const authorsHeader = document.createElement('div');
+      authorsHeader.className = 'dropdown-header';
+      authorsHeader.style.marginTop = '0.35rem';
+      authorsHeader.textContent = 'Authors';
+      dropdownPeopleList.appendChild(authorsHeader);
+
+      peopleData.forEach(person => {
+        const item = document.createElement('button');
+        item.className = `dropdown-item ${currentView === 'author' && person.id === currentPersonId ? 'active' : ''}`;
+        item.setAttribute('role', 'menuitem');
+        item.innerHTML = `
+          <div class="dropdown-avatar-sm">
+            <img src="${person.image}" alt="" loading="lazy" />
+          </div>
+          <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left;">
+            <div style="font-weight: 600; line-height: 1.2;">${person.name}</div>
+            <div style="font-size: 0.7rem; color: var(--muted);">${person.role}</div>
+          </div>
+        `;
+        item.addEventListener('click', () => {
+          switchPerson(person.id);
+          dropdownMenu.classList.remove('active');
+          menuToggleBtn.setAttribute('aria-expanded', 'false');
+        });
+        dropdownPeopleList.appendChild(item);
+      });
+    }
+
+    // ---- Home Filter & View ----
+    document.querySelectorAll('#filterBar .filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        currentFilter = chip.dataset.filter;
+        document.querySelectorAll('#filterBar .filter-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        renderAuthorsGrid();
+      });
+    });
+
+    function renderAuthorsGrid() {
+      const mode = html.getAttribute('data-theme') || 'dark';
+      authorsGrid.innerHTML = '';
+      const filtered = currentFilter === 'all'
+        ? peopleData
+        : peopleData.filter(p => p.track === currentFilter);
+
+      filtered.forEach((person, idx) => {
+        const pal = (person.theme && (person.theme[mode] || person.theme.dark)) || {};
+        const card = document.createElement('article');
+        card.className = 'author-card reveal';
+        card.style.transitionDelay = `${idx * 45}ms`;
+        if (pal.accent) card.style.setProperty('--card-accent', pal.accent);
+        if (pal.soft) card.style.setProperty('--card-soft', pal.soft);
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `View ${person.name}'s blog`);
+        card.innerHTML = `
+          <div class="author-card-header">
+            <div class="author-avatar">
+              <img src="${person.image}" alt="" loading="lazy" />
+            </div>
+            <div class="author-meta">
+              <h3>${person.name}</h3>
+              <span>${person.role}</span>
+            </div>
+          </div>
+          <p>${person.blurb}</p>
+          <button type="button">View Blog</button>
+        `;
+        const open = () => switchPerson(person.id);
+        card.addEventListener('click', (e) => {
+          if (e.target.tagName === 'BUTTON') return;
+          open();
+        });
+        card.querySelector('button').addEventListener('click', open);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+        authorsGrid.appendChild(card);
+      });
+
+      observeReveals();
+    }
+
+    function showHome() {
+      currentView = 'home';
+      currentPersonId = null;
+      applyAuthorThemePalette(null);
+      homeView.classList.add('active');
+      authorView.classList.remove('active');
+      logoTitle.textContent = 'Group 17 Personal Blog';
+      footerText.innerHTML = '© 2026 Personal Blog Project';
+      floatingCard.classList.remove('visible');
+      floatingCard.setAttribute('aria-hidden', 'true');
+      document.title = 'Personal Blog';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderDropdownMenu();
+      renderAuthorsGrid();
+      updateScrollProgress();
+    }
+
+    // ---- Extra sections ----
+    function renderExtras(person) {
+      const box = document.getElementById('extras');
+      box.innerHTML = '';
+      const x = person.extras;
+      if (!x) { box.style.display = 'none'; return; }
+      box.style.display = 'block';
+
+      const el = (tag, cls, text) => {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text !== undefined) e.textContent = text;
+        return e;
+      };
+      const block = (title) => {
+        const b = el('section', 'extra-block reveal');
+        b.appendChild(el('h3', 'extra-title', title));
+        box.appendChild(b);
+        return b;
+      };
+
+      if (x.skills && x.skills.length) {
+        const b = block('Skills & Tools');
+        const list = el('div', 'skill-list');
+        x.skills.forEach(k => {
+          const btn = el('button', 'skill-pill', k.name + ' \u2192');
+          btn.type = 'button';
+          btn.addEventListener('click', () => openDetailModal(k));
+          list.appendChild(btn);
+        });
+        b.appendChild(el('p', 'skill-hint', 'Tap a skill to see how I use it.'));
+        b.appendChild(list);
+      }
+
+      if (x.hobbies && x.hobbies.length) {
+        const b = block('Personal Hobbies');
+        const list = el('div', 'skill-list');
+        x.hobbies.forEach(h => {
+          const btn = el('button', 'skill-pill', h.name + ' \u2192');
+          btn.type = 'button';
+          btn.addEventListener('click', () => openDetailModal(h));
+          list.appendChild(btn);
+        });
+        b.appendChild(el('p', 'skill-hint', 'Tap a hobby to read a quick note.'));
+        b.appendChild(list);
+      }
+
+      if (x.likes && x.likes.length) {
+        const b = block('Likes & Favorites');
+        const grid = el('div', 'likes-grid');
+        x.likes.forEach(lk => {
+          const card = el('div', 'like-card');
+          card.appendChild(el('span', 'like-label', lk.label));
+          card.appendChild(el('div', 'like-value', lk.value));
+          grid.appendChild(card);
+        });
+        b.appendChild(grid);
+      }
+
+      if (x.funActivities && x.funActivities.length) {
+        const b = block('Fun Activities Off Duty');
+        const ul = el('ul', 'now-list');
+        x.funActivities.forEach(act => ul.appendChild(el('li', '', act)));
+        b.appendChild(ul);
+      }
+
+      if (x.projects && x.projects.length) {
+        const b = block('Projects');
+        const grid = el('div', 'project-grid');
+        x.projects.forEach(pr => {
+          const c = el('div', 'project-card');
+          c.appendChild(el('h4', '', pr.name));
+          c.appendChild(el('p', '', pr.text));
+          if (pr.tech) c.appendChild(el('span', 'project-tech', pr.tech));
+          grid.appendChild(c);
+        });
+        b.appendChild(grid);
+      }
+
+      if (x.highlights && x.highlights.length) {
+        const b = block('Extra Highlights');
+        const grid = el('div', 'project-grid');
+        x.highlights.forEach(hl => {
+          const c = el('div', 'project-card');
+          c.appendChild(el('h4', '', hl.name));
+          c.appendChild(el('p', '', hl.text));
+          if (hl.tech) c.appendChild(el('span', 'project-tech', hl.tech));
+          grid.appendChild(c);
+        });
+        b.appendChild(grid);
+      }
+
+      if (x.now && x.now.length) {
+        const b = block('Currently Working On');
+        const ul = el('ul', 'now-list');
+        x.now.forEach(t => ul.appendChild(el('li', '', t)));
+        b.appendChild(ul);
+      }
+
+      if (x.timeline && x.timeline.length) {
+        const b = block('My Timeline');
+        const tl = el('div', 'timeline');
+        x.timeline.forEach(t => {
+          const item = el('div', 'timeline-item');
+          item.appendChild(el('div', 'timeline-when', t.when));
+          item.appendChild(el('div', 'timeline-text', t.text));
+          tl.appendChild(item);
+        });
+        b.appendChild(tl);
+      }
+
+      if (x.quote) {
+        const b = block('A Principle I Live By');
+        const q = el('blockquote', 'quote-block', '\u201C' + x.quote.text + '\u201D');
+        if (x.quote.by) q.appendChild(el('span', 'quote-by', '\u2014 ' + x.quote.by));
+        b.appendChild(q);
+      }
+
+      if (person.contacts && person.contacts.length) {
+        const b = block('Let\u2019s Connect');
+        const c = el('div', 'connect-block');
+        if (x.connectText) c.appendChild(el('p', '', x.connectText));
+        const tags = el('div', 'contact-tags');
+        person.contacts.forEach(ct => {
+          const a = el('a', 'tag', ct.label);
+          a.href = ct.url;
+          if (!ct.url.startsWith('mailto:') && !ct.url.startsWith('tel:')) {
+            a.target = '_blank';
+            a.rel = 'noopener';
+          }
+          tags.appendChild(a);
+        });
+        c.appendChild(tags);
+        b.appendChild(c);
+      }
+
+      observeReveals();
+    }
+
+    // ---- Journey Stepper ----
+    function highlightStep(stepNum) {
+      document.querySelectorAll('#journeyStepper .step-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.step === String(stepNum));
+      });
+      document.querySelectorAll('#sessionsContainer .card').forEach(card => {
+        card.classList.toggle('focused-step', card.dataset.session === String(stepNum));
+      });
+    }
+
+    document.querySelectorAll('#journeyStepper .step-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const step = btn.dataset.step;
+        highlightStep(step);
+        const targetCard = document.querySelector(`#sessionsContainer .card[data-session="${step}"]`);
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
+
+    // ---- Author view ----
+    function switchPerson(personId) {
+      currentView = 'author';
+      currentPersonId = personId;
+      const person = peopleData.find(p => p.id === personId);
+      if (!person) return;
+
+      applyAuthorThemePalette(person);
+      homeView.classList.remove('active');
+      authorView.classList.add('active');
+
+      logoTitle.textContent = person.name;
+      document.getElementById('heroTitle').textContent = `${person.name}'s Blog`;
+      document.getElementById('heroSubtitle').textContent = `Thoughts, experiences, and reflections from ${person.name}'s journey.`;
+      document.getElementById('heroBadge').textContent = `${person.name.split(' ')[0]}'s Journey`;
+      document.getElementById('floatingName').textContent = person.name;
+      footerText.innerHTML = `© 2026 ${person.name} · Personal Blog Project`;
+      document.title = `${person.name} – Personal Blog`;
+
+      const heroProfileImg = document.getElementById('heroProfileImg');
+      heroProfileImg.src = person.image;
+      heroProfileImg.alt = `${person.name} portrait`;
+
+      const floatingImg = document.getElementById('floatingImg');
+      const floatingInitials = document.getElementById('floatingInitials');
+      if (person.image) {
+        floatingImg.src = person.image;
+        floatingImg.alt = '';
+        floatingImg.style.display = 'block';
+        floatingInitials.style.display = 'none';
+      } else {
+        floatingImg.style.display = 'none';
+        floatingInitials.style.display = 'block';
+        floatingInitials.textContent = person.initials;
+      }
+
+      const heroIntro = document.getElementById('heroIntro');
+      const contactTags = document.getElementById('contactTags');
+
+      if (person.intro) {
+        heroIntro.textContent = person.intro;
+        heroIntro.style.display = 'block';
+      } else {
+        heroIntro.style.display = 'none';
+      }
+
+      contactTags.innerHTML = '';
+      (person.contacts || []).forEach(c => {
+        const a = document.createElement('a');
+        a.className = 'tag';
+        a.href = c.url;
+        a.textContent = c.label;
+        if (!c.url.startsWith('mailto:') && !c.url.startsWith('tel:')) {
+          a.target = '_blank';
+          a.rel = 'noopener';
+        }
+        contactTags.appendChild(a);
+      });
+
+      const defaultCards = {
+        1: { title: "1: Beginnings", summary: "How I started my journey in technology and the early lessons that shaped my path." },
+        2: { title: "2: Growth", summary: "Challenges, projects, and breakthroughs that helped me level up as a developer and person." },
+        3: { title: "3: Reflections", summary: "What I\u2019ve learned so far and the principles I now live and work by every day." }
+      };
+
+      document.querySelectorAll('#sessionsContainer .card').forEach((card, idx) => {
+        const id = card.dataset.session;
+        const s = person.sessions[id];
+        const c = (s && s.summary) ? s : defaultCards[id];
+        card.querySelector('h2').textContent = c.title;
+        card.querySelector('p').textContent = c.summary;
+        card.setAttribute('aria-label', `View ${c.title}`);
+        card.classList.add('reveal');
+        card.style.transitionDelay = `${idx * 50}ms`;
+      });
+
+      highlightStep(1);
+      renderExtras(person);
+      observeReveals();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderDropdownMenu();
+    }
+
+    logoTitle.addEventListener('click', showHome);
+
+    // ---- Content Modal ----
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMeta = document.getElementById('modalMeta');
+    const modalBody = document.getElementById('modalBody');
+    const modalClose = document.getElementById('modalClose');
+
+    function estimateReadTime(htmlString) {
+      const text = htmlString.replace(/<[^>]*>/g, ' ').trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      const mins = Math.max(1, Math.ceil(words / 180));
+      return `${mins} min read`;
+    }
+
+    function openItem(sessionId) {
+      if (!currentPersonId) return;
+      const person = peopleData.find(p => p.id === currentPersonId);
+      const data = person.sessions[sessionId];
+      if (!data) return;
+
+      highlightStep(sessionId);
+      modalTitle.textContent = data.title;
+      modalMeta.textContent = `${data.meta} · ${estimateReadTime(data.body)}`;
+      modalBody.innerHTML = data.body;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      modalClose.focus();
+    }
+
+    document.querySelectorAll('#sessionsContainer .card').forEach(card => {
+      const open = () => openItem(card.dataset.session);
+      card.addEventListener('click', (e) => {
+        if (e.target.tagName === 'BUTTON') return;
+        open();
+      });
+      card.querySelector('button').addEventListener('click', open);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+
+    function openDetailModal(item) {
+      modalTitle.textContent = item.name;
+      modalMeta.textContent = `${item.meta} · ${estimateReadTime(item.body)}`;
+      modalBody.innerHTML = item.body;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      if (!imageModal.classList.contains('active')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    // ---- Image Popup Modal ----
+    const imageModal = document.getElementById('imageModal');
+    const expandedProfileImg = document.getElementById('expandedProfileImg');
+    const imageModalClose = document.getElementById('imageModalClose');
+    const profilePhotoCard = document.getElementById('profilePhotoCard');
+
+    function openImageModal() {
+      if (!currentPersonId) return;
+      const person = peopleData.find(p => p.id === currentPersonId);
+      if (!person) return;
+
+      expandedProfileImg.src = person.image;
+      expandedProfileImg.alt = `${person.name} expanded portrait`;
+      imageModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      imageModalClose.focus();
+    }
+
+    function closeImageModal() {
+      imageModal.classList.remove('active');
+      if (!modal.classList.contains('active')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    profilePhotoCard.addEventListener('click', openImageModal);
+    profilePhotoCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openImageModal();
+      }
+    });
+    imageModalClose.addEventListener('click', closeImageModal);
+    imageModal.addEventListener('click', (e) => {
+      if (e.target === imageModal) closeImageModal();
+    });
+
+    // ---- Global Keyboard Handler ----
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (modal.classList.contains('active')) closeModal();
+        if (imageModal.classList.contains('active')) closeImageModal();
+      }
+    });
+
+    // ---- Scroll listener (floating card + progress) ----
+    window.addEventListener('scroll', () => {
+      updateScrollProgress();
+      if (currentView !== 'author') return;
+      if (window.scrollY > 220) {
+        floatingCard.classList.add('visible');
+        floatingCard.setAttribute('aria-hidden', 'false');
+      } else {
+        floatingCard.classList.remove('visible');
+        floatingCard.setAttribute('aria-hidden', 'true');
+      }
+    }, { passive: true });
+
+    // ---- Init ----
+    renderAuthorsGrid();
+    renderDropdownMenu();
+    showHome();
+  </script>
+</body>
+</html>
